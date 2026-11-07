@@ -59,28 +59,25 @@ export default function ProxyConnectionCard() {
   const [proxyUrl, setProxyUrl] = useState('http://127.0.0.1:3128');
   const [proxyProbeUrl, setProxyProbeUrl] = useState('');
   const [probeState, setProbeState] = useState<ProbeState>('checking');
-  const [apiBase, setApiBase] = useState('');
   const [booting, setBooting] = useState(true);
   const [activating, setActivating] = useState(false);
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const deviceFetch = useCallback((path: string, options?: RequestInit) => fetch(
-    `${apiBase}${path}`,
+    path,
     { ...options, credentials: 'include' },
-  ), [apiBase]);
+  ), []);
 
   const loadStatus = useCallback(async () => {
     const configResponse = await fetch('/api/config', { cache: 'no-store' });
     const config = configResponse.ok ? await configResponse.json() : {};
-    const runtimeApiBase = String(config.apiUrl || `${window.location.protocol}//${window.location.hostname}:5000`).replace(/\/$/, '');
-    setApiBase(runtimeApiBase);
     if (config.proxyUrl) setProxyUrl(config.proxyUrl);
     setProxyProbeUrl(String(
       config.proxyProbeUrl || 'http://proxy-check.afferent.invalid/__afferent_probe__',
     ));
     const directFetch = (path: string, options?: RequestInit) => fetch(
-      `${runtimeApiBase}${path}`,
+      path,
       { ...options, credentials: 'include' },
     );
     const statusResponse = await directFetch('/api/proxy/device/status', { cache: 'no-store' });

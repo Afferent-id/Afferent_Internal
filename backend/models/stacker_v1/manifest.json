@@ -1,0 +1,45 @@
+{
+  "model_type": "Stacker (XGBoost Continuous Learning + Enriched TF-IDF + Tranco Features)",
+  "model_revision": "stacker-xgb-v1:20261104-0740",
+  "trained_at": "2026-11-04T07:40:29.718756+00:00",
+  "training_unique_domains": 27989,
+  "block_threshold": 0.85,
+  "fpr_budget": 0.003,
+  "enforcement_eligible": true,
+  "training_seconds": 12.995925930095837,
+  "golden_gate_evaluation": {
+    "benign_eval": {
+      "google.com": 0.00019999999494757503,
+      "accounts.google.com": 0.0003000000142492354,
+      "login.microsoftonline.com": 0.0031999999191612005,
+      "edge-http.microsoft.com": 0.0012000000569969416,
+      "ctldl.windowsupdate.com": 0.002199999988079071,
+      "ipv6.msftncsi.com": 0.0007999999797903001,
+      "github.com": 0.00019999999494757503,
+      "raw.githubusercontent.com": 0.0003000000142492354,
+      "cloudflare.com": 9.999999747378752e-05,
+      "bca.co.id": 0.0003000000142492354,
+      "klikbca.com": 0.0003000000142492354,
+      "kemdiktisaintek.go.id": 0.00019999999494757503,
+      "apispada.kemdiktisaintek.go.id": 0.0003000000142492354,
+      "ugm.ac.id": 0.00039999998989515007,
+      "ui.ac.id": 0.0003000000142492354,
+      "itb.ac.id": 9.999999747378752e-05,
+      "telkomuniversity.ac.id": 0.00019999999494757503,
+      "apple.com": 0.009499999694526196,
+      "zoom.us": 0.00019999999494757503,
+      "discord.com": 0.00019999999494757503,
+      "whatsapp.com": 0.007600000128149986
+    },
+    "malicious_eval": {
+      "phishing-verify-login-security.xyz": 0.9975000023841858,
+      "secure-login-account-update.com": 0.9972000122070312,
+      "slot88-gacor-maxwin.xyz": 0.9988999962806702,
+      "klikbca-login-verifikasi.xyz": 0.9984999895095825,
+      "livin-mandiri-update-tarif.online": 0.9977999925613403,
+      "brimo-perubahan-tarif-baru.site": 0.9933000206947327,
+      "dana-kaget-claim-saldo-gratis.site": 0.9959999918937683
+    },
+    "violations": []
+  }
+}

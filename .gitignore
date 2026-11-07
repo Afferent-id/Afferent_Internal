@@ -40,6 +40,7 @@ secrets/
 *.p12
 *.pem
 proxy/ssl/
+proxy/ssl_cert/
 
 # IDE files
 .vscode/
@@ -66,6 +67,12 @@ docs/visual-checks/
 dataset/cache/
 dataset/.tld_cache/
 dataset/raw/tranco/.cache/
+
+# Large LLM Model Weights & Caches (>100MB rejected by GitHub)
+*.safetensors
+*.gguf
+Finetune LLM/qwen*/
+Finetune LLM/*cache*/
 .tranco_cache/
 .tranco/
 
@@ -73,6 +80,8 @@ dataset/raw/tranco/.cache/
 backend/models/domain_v1/
 backend/models/domain_v2/
 ml/artifacts/
+
+*.tar.gz
 
 # OS and tooling files, never commit
 .DS_Store
